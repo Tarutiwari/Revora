@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+
+{% block title %} Apply to {{ job.title }} | {% endblock title %}
+
+{% block body %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-sm mb-4">
+                <div class="card-body">
+                    <h3 class="card-title">{{ job.title }}</h3>
+                    <h6 class="card-subtitle mb-2 text-muted">{{ job.employer.company_name }} - {{ job.location }}</h6>
+                    <span class="badge bg-secondary">{{ job.job_type }}</span>
+                    <span class="badge bg-success">{{ job.salary_range }}</span>
+                    
+                    <hr>
+                    <h5>Job Description</h5>
+                    <p>{{ job.description }}</p>
+                    
+                    <h5>Requirements</h5>
+                    <p>{{ job.requirements }}</p>
+                </div>
+            </div>
+
+            <div class="card shadow">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0">Submit Your Application</h5>
+                </div>
+                <div class="card-body">
+                    <form method="POST" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        {{ form|crispy }}
+                        <div class="mt-4">
+                            <button type="submit" class="btn btn-success w-100">Apply Now</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock body %}

@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block title %} Employer Dashboard | {% endblock title %}
+
+{% block body %}
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-4">
+            <div class="card shadow-sm mb-4" style="border-radius: 12px; border: none;">
+                <div class="card-body text-center">
+                    <h4 class="card-title">{{ user.company_profile.company_name }}</h4>
+                    <p class="text-muted">{{ user.email }}</p>
+                    <a href="{% url 'create_job' %}" class="btn btn-success w-100 mt-2">Post a New Job</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-8">
+            <h3 class="mb-3" style="color: #6d28d9;">Your Active Job Postings</h3>
+            {% for job in jobs %}
+            <div class="card shadow-sm mb-3" style="border-radius: 12px; border: none;">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h5 class="card-title mb-0 fw-bold">{{ job.title }}</h5>
+                        <span class="badge bg-primary">{{ job.applications.count }} Applicants</span>
+                    </div>
+                    <p class="text-muted small mb-2">{{ job.location }} | {{ job.job_type }}</p>
+                    
+                    {% if job.applications.count > 0 %}
+                    <ul class="list-group list-group-flush mt-3 border-top pt-2">
+                        {% for app in job.applications.all %}
+                        <li class="list-group-item d-flex justify-content-between align-items-center bg-transparent px-0">
+                            <div>
+                                <strong><a href="{% url 'applicant_profile' app.id %}" class="text-decoration-none">{{ app.applicant.name }}</a></strong>
+                                <br><small class="text-muted">Applied on {{ app.applied_at|date:"M d" }}</small>
+                            </div>
+                            <span class="badge bg-secondary">{{ app.status }}</span>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                    {% endif %}
+                </div>
+            </div>
+            {% empty %}
+            <div class="alert alert-light text-center">You haven't posted any jobs yet.</div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock body %}

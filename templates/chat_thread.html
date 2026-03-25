@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block title %} Chat with {{ other_user.username }} | {% endblock %}
+{% block body %}
+<div class="container mt-4 mb-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <div class="card shadow" style="border-radius: 12px; border: none; height: 75vh; display: flex; flex-direction: column;">
+                <div class="card-header bg-primary text-white d-flex align-items-center" style="border-radius: 12px 12px 0 0;">
+                    <a href="{% url 'inbox' %}" class="text-white text-decoration-none me-3 fs-4">←</a>
+                    <h5 class="mb-0 fw-bold">{{ other_user.username }}</h5>
+                </div>
+                
+                <div class="card-body" style="overflow-y: auto; flex-grow: 1; background-color: #f8f9fa;" id="chat-container">
+                    {% for msg in messages %}
+                        <div class="d-flex mb-3 {% if msg.sender == request.user %}justify-content-end{% else %}justify-content-start{% endif %}">
+                            <div class="p-3 shadow-sm" style="max-width: 75%; border-radius: 15px; {% if msg.sender == request.user %}background-color: #6d28d9; color: white; border-bottom-right-radius: 0;{% else %}background-color: white; border-bottom-left-radius: 0;{% endif %}">
+                                {{ msg.content }}
+                                <div style="font-size: 0.7rem; opacity: 0.8; text-align: right; margin-top: 5px;">{{ msg.timestamp|time:"H:i" }}</div>
+                            </div>
+                        </div>
+                    {% empty %}
+                        <div class="text-center text-muted mt-5">No messages yet. Say hi!</div>
+                    {% endfor %}
+                </div>
+                
+                <div class="card-footer bg-white border-top-0" style="padding: 1rem; border-radius: 0 0 12px 12px;">
+                    <form method="POST" class="d-flex">
+                        {% csrf_token %}
+                        <input type="text" name="content" class="form-control rounded-pill me-2 px-3" placeholder="Type a message..." required autocomplete="off" autofocus>
+                        <button type="submit" class="btn btn-primary rounded-pill px-4">Send</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    // Scroll to bottom of chat automatically
+    const chatContainer = document.getElementById('chat-container');
+    chatContainer.scrollTop = chatContainer.scrollHeight;
+</script>
+{% endblock body %}

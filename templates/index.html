@@ -1,0 +1,65 @@
+{% extends "base.html" %}  
+{% block title %} Job Board | {% endblock title %}
+
+{% block body %}
+<div class="header text-center py-5 mb-4" style="background: linear-gradient(135deg, #ebae9d 0%, #ffcfa8 100%);">
+    <div class="container">
+        <h1 class="display-5 fw-bold text-white mb-3">Find Your Dream Job on Revora</h1>
+        <p class="lead text-white-50 mb-4">Discover opportunities from top companies around the world.</p>
+        
+        <form method="GET" action="{% url 'revoraapp' %}" class="d-flex justify-content-center mx-auto" style="max-width: 600px;">
+            <input type="text" name="q" class="form-control me-2" placeholder="Job title or keyword..." value="{{ request.GET.q }}">
+            <input type="text" name="location" class="form-control me-2" placeholder="Location..." value="{{ request.GET.location }}">
+            <button type="submit" class="btn btn-primary px-4 fw-bold">Search</button>
+        </form>
+    </div>
+</div>
+
+<div class="container mb-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <h3 class="fw-bold mb-4" style="color: #6d28d9;">Active Job Listings</h3>
+            
+            {% for job in jobs %}
+            <div class="card shadow-sm mb-4 job-card" style="border-radius: 12px; border: none; transition: transform 0.2s;">
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between align-items-start mb-2">
+                        <div>
+                            <h4 class="card-title fw-bold mb-1">{{ job.title }}</h4>
+                            <a href="{% url 'follow_company' job.employer.id %}" class="text-decoration-none text-muted">
+                                <h6 class="mb-0">{{ job.employer.company_name }} <i class="text-primary small ms-1">(Follow)</i></h6>
+                            </a>
+                        </div>
+                        <span class="badge bg-primary rounded-pill px-3 py-2">{{ job.job_type }}</span>
+                    </div>
+                    
+                    <div class="d-flex text-secondary small mb-3">
+                        <span class="me-3">📍 {{ job.location }}</span>
+                        <span>💰 {{ job.salary_range }}</span>
+                    </div>
+                    
+                    <p class="card-text text-muted mb-4">{{ job.description|truncatewords:30 }}</p>
+                    
+                    <div class="d-flex justify-content-between align-items-center mt-3 pt-3 border-top">
+                        <small class="text-muted">Posted {{ job.created_at|timesince }} ago</small>
+                        <a href="{% url 'apply_job' job.id %}" class="btn btn-outline-primary px-4 rounded-pill">View & Apply</a>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="text-center py-5">
+                <h4 class="text-muted">No jobs are actively posted right now. Check back later!</h4>
+            </div>
+            {% endfor %}
+            
+        </div>
+    </div>
+</div>
+
+<style>
+    .job-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 .5rem 1rem rgba(0,0,0,.15)!important;
+    }
+</style>
+{% endblock body %}

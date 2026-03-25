@@ -1,0 +1,37 @@
+{% extends "base.html" %}  
+{% block title %}contact{% endblock title %}
+{% block body %}
+  
+<form method="post" action="{% url 'contact' %}">
+  {% csrf_token %}
+  <div class="container">
+    <h2 class="mb-4">Contact Us</h2>
+    <div class="row">
+     <!--
+      <div class="col-md-6 col-lg-5 mb-3">
+        <label for="exampleInputEmail1" class="form-label">Email address</label>
+        <input type="email" class="form-control" id="exampleInputEmail1" name="email" aria-describedby="emailHelp" placeholder="Enter your email">
+        <div id="emailHelp" class="form-text">We'll never share your email with anyone else.</div>
+      </div>
+    </div> 
+    -->
+
+    <!-- Phone number -->
+  <div class="col-md-6 col-lg-5 mb-3">
+    <label for="phoneNumber" class="form-label">Phone Number</label>
+    <input type="tel" class="form-control" id="phoneNumber" name="phone" placeholder="Enter your phone number">
+  </div>
+</div>
+
+    <!-- Message -->
+    <div class="mb-4">
+      <label for="exampleInput" class="form-label">Why do you want to contact?</label>
+      <input type="desc" name="desc" class="form-control" id="exampleInput" placeholder="Type something...">
+    </div>
+
+    <!-- Submit Button -->
+    <button type="submit" class="btn btn-primary">Submit</button>
+  </div>
+</form>
+
+{% endblock body %}
